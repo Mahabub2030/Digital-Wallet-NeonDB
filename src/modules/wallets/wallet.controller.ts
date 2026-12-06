@@ -3,7 +3,9 @@ import { parseAmount, parseId } from "../../utils/validators";
 import * as walletService from "./wallet.service";
 
 export const getWallet = async (req: Request, res: Response) => {
-  const wallet = await walletService.getWallet(parseId(req.params.userId, "userId"));
+  const wallet = await walletService.getWallet(
+    parseId(req.params.userId, "userId"),
+  );
   res.status(200).json({
     success: true,
     message: "Wallet retrieved successfully!",
@@ -17,7 +19,9 @@ export const deposit = async (req: Request, res: Response) => {
     parseAmount(req.body.amount),
     req.body.note ?? null,
   );
-  res.status(200).json({ success: true, message: "Deposit successful!", data: wallet });
+  res
+    .status(200)
+    .json({ success: true, message: "Deposit successful!", data: wallet });
 };
 
 export const withdraw = async (req: Request, res: Response) => {
@@ -26,7 +30,9 @@ export const withdraw = async (req: Request, res: Response) => {
     parseAmount(req.body.amount),
     req.body.note ?? null,
   );
-  res.status(200).json({ success: true, message: "Withdraw successful!", data: wallet });
+  res
+    .status(200)
+    .json({ success: true, message: "Withdraw successful!", data: wallet });
 };
 
 export const transfer = async (req: Request, res: Response) => {
@@ -36,7 +42,9 @@ export const transfer = async (req: Request, res: Response) => {
     parseAmount(req.body.amount),
     req.body.note ?? null,
   );
-  res.status(200).json({ success: true, message: "Transfer successful!", data: result });
+  res
+    .status(200)
+    .json({ success: true, message: "Transfer successful!", data: result });
 };
 
 export const getTransactions = async (req: Request, res: Response) => {

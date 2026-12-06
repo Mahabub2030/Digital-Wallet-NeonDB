@@ -3,13 +3,13 @@ import { asyncHandler } from "../../utils/asyncHandler";
 import * as controller from "./user.controller";
 import { checkAuth } from "../../middleware/checkAuth";
 
-const router = Router();
+const userRouter = Router();
 
-router.post("/create", asyncHandler(controller.createUser));
-router.get("/", asyncHandler, controller.getAllUsers);
-router.get("/me", checkAuth("admin", "user"), controller.getMe);
-router.get("/:id", asyncHandler(controller.getUserById));
-router.put("/:id", asyncHandler(controller.updateUser));
-router.delete("/:id", asyncHandler(controller.deleteUser));
+userRouter.post("/create", asyncHandler(controller.createUser));
+userRouter.get("/", asyncHandler, controller.getAllUsers);
+userRouter.get("/me", checkAuth("admin", "user"), controller.getMe);
+userRouter.get("/:id", asyncHandler(controller.getUserById));
+userRouter.put("/:id", asyncHandler(controller.updateUser));
+userRouter.delete("/:id", asyncHandler(controller.deleteUser));
 
-export default router;
+export default userRouter;

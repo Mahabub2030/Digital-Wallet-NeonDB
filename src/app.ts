@@ -8,6 +8,7 @@ import routes from "./routes";
 import { authRoute } from "./modules/auth/auth.route";
 import config from "./config";
 import cookieParser from "cookie-parser";
+import userRouter from "./modules/users/user.routes";
 const app: Application = express();
 
 const allowedOrigins = [
@@ -40,6 +41,7 @@ app.get("/", (_req: Request, res: Response) => {
 });
 
 app.use("/api/v1", routes);
+app.use("/api/v1/users", userRouter);
 app.use("/api/v1/auth", authRoute);
 
 // ---------- helpers ----------
